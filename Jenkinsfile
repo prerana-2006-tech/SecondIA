@@ -2,13 +2,13 @@
 pipeline {
     agent any
 
-   tools {
-    jdk 'JDK-21'
-    maven 'Maven-3.10'
-}
+    tools {
+        jdk 'JDK-21'
+        maven 'Maven-3.10'
+    }
 
     environment {
-        DOCKER_IMAGE = 'YOUR_DOCKERHUB_USERNAME/secondia'
+        DOCKER_IMAGE = 'preranagowda11/secondia'
     }
 
     stages {
@@ -29,7 +29,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     bat '''
-                    mvn sonar:sonar ^
+                    mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.3.0.6276:sonar ^
                     -Dsonar.projectKey=SecondIA ^
                     -Dsonar.projectName=SecondIA
                     '''
