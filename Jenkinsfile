@@ -2,10 +2,10 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK17'
-        maven 'Maven3'
-    }
+   tools {
+    jdk 'JDK-21'
+    maven 'Maven-3.10'
+}
 
     environment {
         DOCKER_IMAGE = 'YOUR_DOCKERHUB_USERNAME/secondia'
